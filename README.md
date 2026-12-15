@@ -4,7 +4,7 @@
 [![rank](https://make.fun/badge/u-jackxyz72-one-spreadsheet-formula-that-saves-an-hour-9432c684/kikilui7676-cmyk/u-jackxyz72-one-spreadsheet-formula-that-saves-an-hour-9432c684/rank.svg)](https://make.fun/bounty/u-jackxyz72-one-spreadsheet-formula-that-saves-an-hour-9432c684/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-jackxyz72-one-spreadsheet-formula-that-saves-an-hour-9432c684)
 [![reward](https://make.fun/badge/u-jackxyz72-one-spreadsheet-formula-that-saves-an-hour-9432c684/kikilui7676-cmyk/u-jackxyz72-one-spreadsheet-formula-that-saves-an-hour-9432c684/reward.svg)](https://make.fun/bounty/u-jackxyz72-one-spreadsheet-formula-that-saves-an-hour-9432c684?utm_source=github&utm_medium=readme&utm_campaign=u-jackxyz72-one-spreadsheet-formula-that-saves-an-hour-9432c684)
 
-One copy-paste Sheets/Excel 365 formula that turns a raw bank/card export into sorted spending totals by category — normalising messy labels, dropping blanks, no pivot table.
+One reusable Google Sheets formula that converts bank-export amount text — dollar signs, thousands commas, and accounting parentheses for negatives — into real signed numbers for a whole column at once, with a tiny example table, a when-to-use line, and an error checklist. The program writes the entry to entry.txt in $MAKEFUN_OUTPUT_DIR.
 
 ## Run it
 
