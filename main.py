@@ -1,55 +1,23 @@
-"""One Sheets formula that turns bank-export amount text into real numbers."""
-
 import os
-from pathlib import Path
 
-TITLE = "Bank amounts you can finally sum"
-FORMULA = (
-    '=ARRAYFORMULA(IF(A2:A="","",VALUE(SUBSTITUTE(SUBSTITUTE('
-    'SUBSTITUTE(SUBSTITUTE(A2:A,"$",""),",",""),"(","-"),")",""))))'
-)
-EXAMPLE_ROWS = (
-    ("$1,250.00", "1250"),
-    ("($89.50)", "-89.5"),
-    ("$0.00", "0"),
-    ("(blank)", "(blank)"),  # blank guard keeps empties out of SUM
-)
-WHEN = (
-    "When: a bank or accounting export where SUM returns 0 because the "
-    "amounts are text and negatives wear parentheses; one paste converts "
-    "a 2,000-row statement, with no find-and-replace passes."
-)
-CHECKS = (
-    'Other currency? Change "$" in the first SUBSTITUTE to that symbol.',
-    "Decimal commas (1.250,00)? This expects 1,250.00; fix the locale first.",
-    "Trailing minus (89.50-)? Not handled; repair those rows first.",
-    "Start at row 2 so the header stays out; blanks stay blank, never fake zeros.",
-)
+SECTIONS = [
+    "One paste turns a messy list into a sorted unique list with counts (Sheets / Excel 365)",
+    "Formula - put it in C2, with your messy list in A2:A:",
+    '=LET(u,SORT(UNIQUE(FILTER(A2:A,A2:A<>""))),HSTACK(u,MAP(u,LAMBDA(x,COUNTIF(A2:A,x)))))',
+    "Example: A2:A7 = Ana, Budi, Ana, Citra, Budi, Ana  ->  C2:D4 = Ana 3 / Budi 2 / Citra 1",
+    "Use when: cleaning sign-ups, orders or tags, instead of sorting, deduping and counting by hand.",
+    "Checklist: keep the cells right of and below C2 empty or the spill shows #REF!; "
+    "blank rows are filtered out; text '7' and number 7 count as different values; "
+    "keep the header in row 1 and data from A2 down.",
+]
 
 
-def render() -> str:
-    lines = [
-        TITLE,
-        "Paste in B2 (Google Sheets), amounts in A2:A:",
-        FORMULA,
-        "Example:",
-        "A (bank export) -> B (result)",
-    ]
-    lines.extend(f"{raw} -> {result}" for raw, result in EXAMPLE_ROWS)
-    lines.append(WHEN)
-    lines.append("Error checklist:")
-    lines.extend(f"- {check}" for check in CHECKS)
-    text = "\n".join(lines)
-    assert FORMULA in text and len(text) < 950
-    return text
-
-
-def main() -> None:
-    raw_dir = (os.environ.get("MAKEFUN_OUTPUT_DIR") or "").strip()
-    out = Path(raw_dir or ".")
-    out.mkdir(parents=True, exist_ok=True)
-    (out / "entry.txt").write_bytes((render() + "\n").encode("utf-8"))
+def build_entry() -> str:
+    return "\n".join(SECTIONS)
 
 
 if __name__ == "__main__":
-    main()
+    folder = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(folder, exist_ok=True)
+    with open(os.path.join(folder, "entry.txt"), "w", encoding="utf-8") as fh:
+        fh.write(build_entry() + "\n")
